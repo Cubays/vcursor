@@ -1,0 +1,21 @@
+{
+  "vcursor_policy": 1,
+  "_comment": "An example target policy (docs/policy.md). Copy it (e.g. to %USERPROFILE%\\.vcursor\\policy.json), keep the rules you need. A \"_comment\" key is a comment.",
+  "default": "allow",
+  "rules": [
+    { "action": "deny", "exe": ["keepass*.exe", "1password.exe", "bitwarden.exe"],
+      "reason": "is a password manager; agents do not drive it" },
+    { "action": "deny", "exe": ["cmd.exe", "powershell.exe", "pwsh.exe", "windowsterminal.exe"],
+      "reason": "is a shell; agents run commands through their own tools, not by typing into a console" },
+    { "action": "deny", "path": "C:\\Users\\*\\Documents\\Private\\*",
+      "reason": "is under the private folder" },
+    { "action": "allow", "exe": "re:^myapp [a-z]\\.exe$" },
+    { "action": "deny", "exe": "myapp*.exe",
+      "reason": "is my own copy of MyApp; only the test copies \"MyApp <letter>.exe\" may be driven" }
+  ],
+  "targets": [
+    { "name": "notepad", "exe": "notepad.exe", "about": "Notepad" },
+    { "name": "re:^[a-z]$", "exe": "MyApp {NAME}.exe", "about": "a test copy of MyApp, e.g. B" }
+  ],
+  "monitors": { "keep_off": ["primary"] }
+}

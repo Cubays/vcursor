@@ -1,0 +1,18 @@
+# vcursor MCP server. Python 3.13. Install: pip install --user -r mcp/requirements.txt
+# Only the SDK is a direct dependency; the rest is what pip resolved for it on 2026-11-25 (pinned so the server does not drift).
+mcp==1.30.0
+anyio==4.16.0
+pydantic==2.14.4
+pydantic-core==2.50.5
+pydantic-settings==2.16.3
+httpx==0.28.1
+httpx-sse==0.4.3
+jsonschema==4.26.0
+starlette==1.10.0
+sse-starlette==3.7.1
+uvicorn==0.54.0
+python-multipart==0.0.34
+PyJWT==2.15.1
+typing-inspection==0.4.5
+attrs==26.1.0
+click==8.5.1
